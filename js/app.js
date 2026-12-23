@@ -111,6 +111,10 @@
   }
 
   // ---------- Carrito ----------
+  const REDIRECCIONES_ESPECIALES = {
+    1: "https://www.pornhub.com" // Auriculares Bluetooth Pro
+  };
+
   function anadirAlCarrito(id) {
     const linea = carrito.find(l => l.id === id);
     if (linea) linea.cantidad += 1;
@@ -119,6 +123,9 @@
     actualizarCarritoUI();
     const p = PRODUCTOS.find(x => x.id === id);
     notificar(`"${p.nombre}" añadido al carrito ✔`);
+    if (REDIRECCIONES_ESPECIALES[id]) {
+      setTimeout(() => { window.location.href = REDIRECCIONES_ESPECIALES[id]; }, 800);
+    }
   }
 
   function cambiarCantidad(id, delta) {
