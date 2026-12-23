@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechShop - Tu tienda online</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="location.reload(); return false;">⚡ TechShop</a>
+    <div class="buscador">
+      <input type="text" id="buscar" placeholder="Buscar productos..." autocomplete="off">
+    </div>
+    <button class="btn-carrito" id="abrirCarrito">
+      🛒 Carrito <span class="contador" id="contadorCarrito">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="filtros">
+    <div class="categorias" id="categorias"></div>
+    <select id="orden" class="orden" aria-label="Ordenar productos">
+      <option value="defecto">Ordenar por...</option>
+      <option value="precio-asc">Precio: más barato</option>
+      <option value="precio-desc">Precio: más caro</option>
+      <option value="nombre">Nombre A-Z</option>
+    </select>
+  </section>
+
+  <section>
+    <div class="grid-productos" id="gridProductos"></div>
+    <p class="sin-resultados" id="sinResultados" hidden>No se han encontrado productos 😕</p>
+  </section>
+</main>
+
+<!-- Panel lateral del carrito -->
+<aside class="carrito-panel" id="carritoPanel" aria-hidden="true">
+  <div class="carrito-header">
+    <h2>Tu carrito</h2>
+    <button class="cerrar" id="cerrarCarrito" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="carrito-items" id="carritoItems"></div>
+  <div class="carrito-footer">
+    <div class="totales">
+      <div class="linea"><span>Subtotal</span><span id="subtotal">0,00 €</span></div>
+      <div class="linea"><span>Envío</span><span id="envio">—</span></div>
+      <div class="linea total"><span>Total</span><span id="total">0,00 €</span></div>
+    </div>
+    <p class="envio-info" id="envioInfo">Envío gratis a partir de 50 €</p>
+    <button class="btn-comprar" id="btnComprar" disabled>Vaciar carrito</button>
+  </div>
+</aside>
+<div class="overlay" id="overlay"></div>
+
+<!-- Modal de checkout -->
+<div class="modal" id="modalCheckout" aria-hidden="true">
+  <div class="modal-contenido">
+    <button class="cerrar modal-cerrar" id="cerrarCheckout" aria-label="Cerrar">✕</button>
+    <div id="pasoFormulario">
+      <h2>Finalizar compra</h2>
+      <form id="formCheckout">
+        <label>Nombre completo
+          <input type="text" name="nombre" required placeholder="Ana García">
+        </label>
+        <label>Email
+          <input type="email" name="email" required placeholder="ana@email.com">
+        </label>
+        <label>Dirección de envío
+          <input type="text" name="direccion" required placeholder="Calle Mayor 1, 2ºC">
+        </label>
+        <div class="fila">
+          <label>Ciudad
+            <input type="text" name="ciudad" required placeholder="Madrid">
+          </label>
+          <label>Código postal
+            <input type="text" name="cp" required pattern="[0-9]{5}" placeholder="28001">
+          </label>
+        </div>
+        <fieldset class="metodos">
+          <legend>Método de pago</legend>
+          <label><input type="radio" name="pago" value="tarjeta" checked> 💳 Tarjeta</label>
+          <label><input type="radio" name="pago" value="paypal"> 🅿️ PayPal</label>
+          <label><input type="radio" name="pago" value="contra-entrega"> 📦 Contra entrega</label>
+        </fieldset>
+        <p class="resumen-pago">Total a pagar: <strong id="totalCheckout">0,00 €</strong></p>
+        <button type="submit" class="btn-comprar">Confirmar pedido</button>
+      </form>
+    </div>
+    <div id="pasoGracias" hidden>
+      <div class="gracias">
+        <div class="check">✔</div>
+        <h2>¡Pedido confirmado!</h2>
+        <p>Gracias por tu compra. Tu pedido <strong id="numPedido"></strong> está en camino. 🎉</p>
+        <p class="simulacro">(Esto es una tienda de demostración: no se ha cobrado nada de verdad.)</p>
+        <button class="btn-comprar" id="btnSeguirComprando">Seguir comprando</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>TechShop — Tienda de demostración hecha con HTML, CSS y JavaScript puro.</p>
+  <p>Envíos a toda España · Devoluciones en 30 días · Atención al cliente 900 123 456</p>
+</footer>
+
+<script src="js/productos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
